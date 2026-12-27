@@ -17,14 +17,17 @@ class AppColors {
 class AppTheme {
   static ThemeData get dark {
     final base = ThemeData.dark(useMaterial3: true);
-    final textTheme = GoogleFonts.cinzelTextTheme(base.textTheme).apply(
+    final displayFont = GoogleFonts.cinzel();
+    final bodyFont = GoogleFonts.lato();
+    final themed = base.textTheme.apply(
       bodyColor: AppColors.ivory,
       displayColor: AppColors.ivory,
     );
-    final bodyTheme = GoogleFonts.latoTextTheme(base.textTheme).apply(
-      bodyColor: AppColors.ivory,
-      displayColor: AppColors.ivory,
-    );
+
+    // google_fonts returns legacy flutter TextTheme helpers; merge individual
+    // TextStyle values so they stay compatible with material_ui's TextTheme.
+    TextStyle? withFont(TextStyle? style, TextStyle font) =>
+        style?.merge(font).copyWith(color: AppColors.ivory);
 
     return base.copyWith(
       scaffoldBackgroundColor: AppColors.navy,
@@ -36,11 +39,19 @@ class AppTheme {
         onSurface: AppColors.ivory,
         error: AppColors.danger,
       ),
-      textTheme: textTheme.copyWith(
-        bodyLarge: bodyTheme.bodyLarge,
-        bodyMedium: bodyTheme.bodyMedium,
-        bodySmall: bodyTheme.bodySmall,
-        labelLarge: bodyTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+      textTheme: themed.copyWith(
+        displayLarge: withFont(themed.displayLarge, displayFont),
+        displayMedium: withFont(themed.displayMedium, displayFont),
+        displaySmall: withFont(themed.displaySmall, displayFont),
+        headlineLarge: withFont(themed.headlineLarge, displayFont),
+        headlineMedium: withFont(themed.headlineMedium, displayFont),
+        headlineSmall: withFont(themed.headlineSmall, displayFont),
+        titleLarge: withFont(themed.titleLarge, displayFont),
+        bodyLarge: withFont(themed.bodyLarge, bodyFont),
+        bodyMedium: withFont(themed.bodyMedium, bodyFont),
+        bodySmall: withFont(themed.bodySmall, bodyFont),
+        labelLarge: withFont(themed.labelLarge, bodyFont)
+            ?.copyWith(fontWeight: FontWeight.w700),
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
