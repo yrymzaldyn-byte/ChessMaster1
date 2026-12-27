@@ -45,22 +45,24 @@ class _GameView extends StatefulWidget {
 class _GameViewState extends State<_GameView> {
   GameEndReason? _shownResult;
   bool _promotionDialogOpen = false;
+  late final GameController _controller;
 
   @override
   void initState() {
     super.initState();
-    context.read<GameController>().addListener(_onControllerChanged);
+    _controller = context.read<GameController>();
+    _controller.addListener(_onControllerChanged);
   }
 
   @override
   void dispose() {
-    context.read<GameController>().removeListener(_onControllerChanged);
+    _controller.removeListener(_onControllerChanged);
     super.dispose();
   }
 
   void _onControllerChanged() {
     if (!mounted) return;
-    final controller = context.read<GameController>();
+    final controller = _controller;
     final result = controller.result;
 
     if (result == null) {
