@@ -21,6 +21,7 @@ void main() {
     expect(find.text(l10n.appTitle), findsWidgets);
     expect(find.text(l10n.playNow), findsOneWidget);
 
+    await tester.ensureVisible(find.text(l10n.playNow));
     await tester.tap(find.text(l10n.playNow));
     // The game screen starts a periodic chess clock, so avoid pumpAndSettle here.
     await tester.pump(const Duration(milliseconds: 100));

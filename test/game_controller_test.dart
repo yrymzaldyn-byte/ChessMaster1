@@ -121,7 +121,7 @@ void main() {
 
     test('resign and timeout produce the right results', () async {
       var now = DateTime(2026, 1, 1);
-      final appState = await _mockAppState(minutes: 1);
+      final appState = await _mockAppState(minutes: 3);
       final controller = GameController(
         appState: appState,
         whiteFallback: 'White',
@@ -131,7 +131,7 @@ void main() {
       );
       addTearDown(controller.dispose);
 
-      now = now.add(const Duration(minutes: 2));
+      now = now.add(const Duration(minutes: 4));
       controller.handleTick();
       expect(controller.result?.reason, GameEndReason.timeout);
       expect(controller.result?.winner, Side.black);

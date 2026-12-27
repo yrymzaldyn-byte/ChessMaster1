@@ -68,9 +68,21 @@ void main() {
       expect(game.position.board.pieceAt(Square.g1), Piece.whiteKing);
       expect(game.position.board.pieceAt(Square.f1), Piece.whiteRook);
 
-      expect(playSan(game, 'O-O-O'), isNotNull);
-      expect(game.position.board.pieceAt(Square.c8), Piece.blackKing);
-      expect(game.position.board.pieceAt(Square.d8), Piece.blackRook);
+
+      final blackQueenside = ChessGame(
+        initialPosition: Chess.fromSetup(
+          Setup.parseFen('r3k2r/8/8/8/8/8/8/4K3 b kq - 0 1'),
+        ),
+      );
+      expect(playSan(blackQueenside, 'O-O-O'), isNotNull);
+      expect(
+        blackQueenside.position.board.pieceAt(Square.c8),
+        Piece.blackKing,
+      );
+      expect(
+        blackQueenside.position.board.pieceAt(Square.d8),
+        Piece.blackRook,
+      );
     });
 
     test('supports queenside castling when path is clear', () {
@@ -175,7 +187,7 @@ void main() {
 
       final bareKings = ChessGame(
         initialPosition: Chess.fromSetup(
-          Setup.parseFen('8/8/8/8/8/8/4k3/4K3 w - - 0 1'),
+          Setup.parseFen('4k3/8/8/8/8/8/8/4K3 w - - 0 1'),
         ),
       );
       expect(bareKings.boardEndReason, GameEndReason.insufficientMaterial);
