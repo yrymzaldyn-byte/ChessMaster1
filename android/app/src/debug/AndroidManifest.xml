@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Flutter needs the internet permission in debug builds for hot reload / DevTools. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+</manifest>
