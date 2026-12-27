@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:chess_master/l10n/app_localizations.dart';
 import 'package:chess_master/main.dart';
+import 'package:chess_master/src/core/state/app_state.dart';
 import 'package:chess_master/src/features/home/presentation/screens/home_screen.dart';
 
 void main() {

@@ -1,5 +1,5 @@
 import 'package:dartchess/dartchess.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import 'chess_piece_icon.dart';
@@ -142,7 +142,7 @@ class _SquareCell extends StatelessWidget {
     final coordinateColor = isLight ? AppColors.boardDark : AppColors.boardLight;
 
     return Semantics(
-      label: '${square.name}${piece == null ? '' : ' ${piece.fenChar}'}',
+      label: '${square.name}${piece == null ? '' : ' ${piece!.fenChar}'}',
       button: true,
       child: Material(
         color: base,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../features/game/presentation/screens/game_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
